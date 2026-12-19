@@ -1,0 +1,15 @@
+{
+  "name": "nnsrtt-site",
+  "version": "1.0.0",
+  "description": "架空の公団「なにする鉄道建設公団（NNSRTT）」のホームページ。実在の団体・事業とは関係ありません。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
