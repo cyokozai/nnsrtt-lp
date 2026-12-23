@@ -8,7 +8,7 @@
 
 ```sh
 docker compose up -d      # http://localhost:8080 で配信
-docker compose logs -f web
+docker compose logs -f caddy
 docker compose down       # 停止
 ```
 
