@@ -3,6 +3,6 @@ WORKDIR /app
 COPY package.json ./
 # ブラウザはイメージ側にあるので、パッケージだけ入れる（ブラウザの再取得はしない）
 RUN npm install --no-audit --no-fund
-COPY shot.mjs ./
+COPY *.mjs ./
 ENV LANG=C.UTF-8
 CMD ["node", "shot.mjs"]

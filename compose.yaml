@@ -12,6 +12,7 @@ services:
   screenshot:
     profiles: ["screenshot"]
     build: ./dev/screenshot
+    image: nnsrtt-lp-devtools
     depends_on:
       - caddy
     environment:
@@ -20,3 +21,15 @@ services:
     volumes:
       - ./public:/srv:ro
       - ./screenshots:/out
+
+  # トップのスライドの動きとエラーの確認: docker compose --profile screenshot run --rm --build e2e
+  e2e:
+    profiles: ["screenshot"]
+    build: ./dev/screenshot
+    image: nnsrtt-lp-devtools
+    command: ["node", "carousel.mjs"]
+    depends_on:
+      - caddy
+    environment:
+      LANG: C.UTF-8
+      BASE_URL: http://caddy

@@ -7,7 +7,7 @@
 <meta name="description" content="なにする鉄道建設公団（NNSRTT）は、鉄道の建設と運輸施設の整備を担う架空の公団です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@500;600;700&family=Libre+Franklin:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@500;600&family=Libre+Franklin:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="crest.svg" type="image/svg+xml">
 <script src="main.js" defer></script>
@@ -16,132 +16,214 @@
 <a class="skip-link" href="#main-content">本文へスキップ</a>
 
 <header class="site-header">
-  <div class="header-inner">
+  <div class="wrap header-inner">
     <a class="logo" href="./" aria-label="NNSRTT なにする鉄道建設公団 トップページへ">
       <img class="logo-img" src="logo-b.png" alt="NNSRTT なにする鉄道建設公団" width="1388" height="420">
     </a>
-    <div class="header-controls">
-      <nav class="header-tools" aria-label="補助ナビゲーション">
-        <a href="#about">機構について</a>
-        <a href="#contact">お問い合わせ</a>
-        <a href="#" lang="en">English</a>
-      </nav>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="global-nav-list" aria-label="メニューを開く">
-        <span class="nav-toggle-icon" aria-hidden="true"></span>
-        <span class="nav-toggle-label">メニュー</span>
-      </button>
-    </div>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="global-nav-list" aria-label="メニューを開く">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+      <span class="nav-toggle-label">メニュー</span>
+    </button>
+    <nav class="global-nav" aria-label="グローバルナビゲーション">
+      <ul id="global-nav-list">
+        <li><a href="#info">お知らせ</a></li>
+        <li><a href="#business">事業案内</a></li>
+        <li><a href="#projects">建設プロジェクト</a></li>
+        <li><a href="#procurement">調達・入札情報</a></li>
+        <li><a href="#recruit">採用情報</a></li>
+        <li><a href="#about">公団について</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
   </div>
-  <nav class="global-nav" aria-label="グローバルナビゲーション">
-    <ul id="global-nav-list">
-      <li><a href="#about">機構について</a></li>
-      <li><a href="#business">事業案内</a></li>
-      <li><a href="#projects">建設プロジェクト</a></li>
-      <li><a href="#procurement">調達・入札情報</a></li>
-      <li><a href="#info">広報・お知らせ</a></li>
-      <li><a href="#recruit">採用情報</a></li>
-    </ul>
-  </nav>
 </header>
 
 <main id="main-content" tabindex="-1">
   <section class="hero" aria-labelledby="hero-heading">
-    <div class="hero-inner">
-      <p class="hero-kicker" lang="en">RAILWAY CONSTRUCTION / TRANSPORT / TECHNOLOGY</p>
-      <h1 id="hero-heading">星を目指し、アーチ橋をくぐって、<br class="hero-br">地平線へ線路を延ばす。</h1>
-      <p class="hero-lead">なにする鉄道建設公団は、鉄道の建設と運輸施設の整備を通じて、地域と地域、人と人をつなぐ交通基盤を築きます。何をするかは、なにする公団が決めます。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#business">事業案内を見る</a>
-        <a class="btn btn-ghost" href="#projects">建設プロジェクト</a>
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-heading">星を目指し、アーチ橋をくぐって、<br class="hero-br">地平線へ線路を延ばす。</h1>
+        <p class="hero-lead">なにする鉄道建設公団は、鉄道の建設と運輸施設の整備を通じて、地域と地域、人と人をつなぐ交通基盤を築きます。</p>
       </div>
+
+      <!-- スライドの一覧。写真に差し替えるときは、ここの img の src と alt を書き換える（README の「トップのスライド」） -->
+      <section class="carousel" data-carousel aria-roledescription="carousel" aria-label="事業の紹介" data-testid="hero-carousel">
+        <div class="carousel-slides" data-carousel-slides aria-live="polite">
+          <div class="slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 1 枚目: トンネルの施工">
+            <div class="slide-frame">
+              <img src="slides/tunnel.svg" alt="山の斜面にトンネルの坑口があり、線路が坑口へ延びている絵" width="1600" height="900" fetchpriority="high">
+            </div>
+            <div class="slide-caption">
+              <h2 class="slide-title">トンネルの施工</h2>
+              <p class="slide-desc">山を貫くトンネルを、調査から掘削・覆工まで一貫して施工します。</p>
+              <a class="slide-link" href="#projects">施工中の工事を見る</a>
+            </div>
+          </div>
+          <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 2 枚目: 線路の敷設" hidden>
+            <div class="slide-frame">
+              <img src="slides/track.svg" alt="地平線の一点に向かって線路がまっすぐ延びている絵" width="1600" height="900" loading="lazy">
+            </div>
+            <div class="slide-caption">
+              <h2 class="slide-title">線路の敷設</h2>
+              <p class="slide-desc">路盤を整え、まくらぎとレールを敷いて、列車が走る道をつくります。</p>
+              <a class="slide-link" href="#business">鉄道建設の事業を見る</a>
+            </div>
+          </div>
+          <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 3 枚目: 橋梁の建設" hidden>
+            <div class="slide-frame">
+              <img src="slides/bridge.svg" alt="川の上にアーチ橋が架かり、橋の上を線路が通っている絵" width="1600" height="900" loading="lazy">
+            </div>
+            <div class="slide-caption">
+              <h2 class="slide-title">橋梁の建設</h2>
+              <p class="slide-desc">川や谷を越えるアーチ橋・高架橋を設計し、建設します。</p>
+              <a class="slide-link" href="#business">鉄道建設の事業を見る</a>
+            </div>
+          </div>
+          <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 4 枚目: 駅と施設の整備" hidden>
+            <div class="slide-frame">
+              <img src="slides/station.svg" alt="屋根のあるホームと駅舎、その手前を通る線路の絵" width="1600" height="900" loading="lazy">
+            </div>
+            <div class="slide-caption">
+              <h2 class="slide-title">駅と施設の整備</h2>
+              <p class="slide-desc">駅や車両基地などの施設の整備を、鉄道事業者への出資・貸付けで支えます。</p>
+              <a class="slide-link" href="#business">運輸施設整備支援を見る</a>
+            </div>
+          </div>
+          <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 5 枚目: 測量と調査" hidden>
+            <div class="slide-frame">
+              <img src="slides/survey.svg" alt="草地に三脚の測量機が立ち、遠くの標尺を見通している絵" width="1600" height="900" loading="lazy">
+            </div>
+            <div class="slide-caption">
+              <h2 class="slide-title">測量と調査</h2>
+              <p class="slide-desc">地形と地質を調べ、新しい路線の計画と設計の土台をつくります。</p>
+              <a class="slide-link" href="#projects">調査中の路線を見る</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-controls" data-carousel-controls hidden>
+          <p class="carousel-counter num" data-carousel-counter aria-hidden="true">1 / 5</p>
+          <div class="carousel-dots" role="group" aria-label="表示するスライドを選ぶ">
+            <button type="button" class="carousel-dot" data-carousel-dot aria-label="1 枚目: トンネルの施工" aria-current="true"></button>
+            <button type="button" class="carousel-dot" data-carousel-dot aria-label="2 枚目: 線路の敷設"></button>
+            <button type="button" class="carousel-dot" data-carousel-dot aria-label="3 枚目: 橋梁の建設"></button>
+            <button type="button" class="carousel-dot" data-carousel-dot aria-label="4 枚目: 駅と施設の整備"></button>
+            <button type="button" class="carousel-dot" data-carousel-dot aria-label="5 枚目: 測量と調査"></button>
+          </div>
+          <div class="carousel-buttons">
+            <button type="button" class="carousel-btn" data-carousel-prev aria-label="前のスライド">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <button type="button" class="carousel-btn" data-carousel-toggle aria-label="スライドの自動再生を停止">
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" class="carousel-btn" data-carousel-next aria-label="次のスライド">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
   <section class="section" id="info" aria-labelledby="info-heading">
-    <div class="section-head">
-      <h2 id="info-heading"><span class="en" aria-hidden="true">INFORMATION</span>お知らせ</h2>
-      <a class="more" href="#info">お知らせ一覧</a>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="info-heading">お知らせ</h2>
+        <p class="section-note">各お知らせの詳細ページは準備中です。</p>
+      </div>
+      <ul class="notice-list">
+        <li><time class="num" datetime="2026-12-16">2026.12.16</time><span class="notice-cat">鉄道建設</span><span class="notice-title">芝山高速鉄道 遠新線 ○○トンネル新設工事の進捗について</span></li>
+        <li><time class="num" datetime="2026-12-11">2026.12.11</time><span class="notice-cat">総合</span><span class="notice-title">広報誌「なにする公団だより 2026 Winter」を発行しました</span></li>
+        <li><time class="num" datetime="2026-12-08">2026.12.08</time><span class="notice-cat">鉄道建設</span><span class="notice-title">遠新線（芝山・遠野間）の整備に関する連絡会議資料を掲載しました</span></li>
+        <li><time class="num" datetime="2026-12-04">2026.12.04</time><span class="notice-cat">総合</span><span class="notice-title">第1回技術研究会の各講演を公開しました</span></li>
+        <li><time class="num" datetime="2026-12-01">2026.12.01</time><span class="notice-cat">調達</span><span class="notice-title">令和8年度 工事発注見通しを公表しました</span></li>
+      </ul>
     </div>
-    <div class="filter-bar" role="group" aria-label="お知らせのカテゴリ絞り込み" data-filter-group="news-list">
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">すべて</button>
-      <button type="button" class="filter-btn" data-filter="construction" aria-pressed="false">鉄道建設</button>
-      <button type="button" class="filter-btn" data-filter="general" aria-pressed="false">総合</button>
-      <button type="button" class="filter-btn" data-filter="procurement" aria-pressed="false">調達</button>
-    </div>
-    <p class="filter-status" id="news-list-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <ul class="news-list" id="news-list">
-      <li data-category="construction"><span class="news-cat cat-construction">鉄道建設</span><time datetime="2026-12-16">2026年12月16日</time><a href="#">芝山高速鉄道 遠新線 ○○トンネル新設工事の進捗について</a></li>
-      <li data-category="general"><span class="news-cat cat-general">総合</span><time datetime="2026-12-11">2026年12月11日</time><a href="#">広報誌「なにする公団だより 2026 Winter」を発行しました</a></li>
-      <li data-category="construction"><span class="news-cat cat-construction">鉄道建設</span><time datetime="2026-12-08">2026年12月08日</time><a href="#">遠新線（芝山・遠野間）の整備に関する連絡会議資料を掲載しました</a></li>
-      <li data-category="general"><span class="news-cat cat-general">総合</span><time datetime="2026-12-04">2026年12月04日</time><a href="#">第1回技術研究会の各講演を公開しました</a></li>
-      <li data-category="procurement"><span class="news-cat cat-procurement">調達</span><time datetime="2026-12-01">2026年12月01日</time><a href="#">令和8年度 工事発注見通しを公表しました</a></li>
-    </ul>
   </section>
 
-  <section class="section section-alt" id="business" aria-labelledby="business-heading">
-    <div class="section-head">
-      <h2 id="business-heading"><span class="en" aria-hidden="true">BUSINESS</span>事業案内</h2>
-    </div>
-    <div class="filter-bar" role="group" aria-label="事業案内のカテゴリ絞り込み" data-filter-group="business-list">
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">すべて</button>
-      <button type="button" class="filter-btn" data-filter="construction" aria-pressed="false">鉄道建設</button>
-      <button type="button" class="filter-btn" data-filter="support" aria-pressed="false">運輸施設整備支援</button>
-      <button type="button" class="filter-btn" data-filter="technology" aria-pressed="false">技術開発</button>
-    </div>
-    <p class="filter-status" id="business-list-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="card-grid" id="business-list">
-      <article class="card" data-category="construction">
-        <p class="card-num" aria-hidden="true">01</p>
-        <h3>鉄道建設</h3>
-        <p>新線の建設から既設線の改良まで、調査・設計・施工を一貫して担います。トンネル、橋梁、高架橋など土木構造物の建設を通じて、安全で確実な鉄道基盤を整備します。</p>
-        <a href="#projects">建設プロジェクトへ</a>
-      </article>
-      <article class="card" data-category="support">
-        <p class="card-num" aria-hidden="true">02</p>
-        <h3>運輸施設整備支援</h3>
-        <p>鉄道事業者・地域公共交通事業者への出資・貸付けにより、車両や施設の整備を支援します。地域の移動を支える事業者の挑戦を、資金面から後押しします。</p>
-        <a href="#procurement">支援制度について</a>
-      </article>
-      <article class="card" data-category="technology">
-        <p class="card-num" aria-hidden="true">03</p>
-        <h3>技術開発</h3>
-        <p>建設DX、測量・地質調査の高度化、施工の自動化など、鉄道建設の技術革新に取り組みます。現場で得た知見を、次の現場へ確実に引き継ぎます。</p>
-        <a href="#about">技術研究会について</a>
-      </article>
+  <section class="section" id="business" aria-labelledby="business-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="business-heading">事業案内</h2>
+      </div>
+      <div class="business-grid">
+        <article class="business">
+          <h3>鉄道建設</h3>
+          <p>新線の建設から既設線の改良まで、調査・設計・施工を一貫して担います。トンネル、橋梁、高架橋など土木構造物の建設を通じて、安全で確実な鉄道基盤を整備します。</p>
+          <a href="#projects">建設プロジェクトを見る</a>
+        </article>
+        <article class="business">
+          <h3>運輸施設整備支援</h3>
+          <p>鉄道事業者・地域公共交通事業者への出資・貸付けにより、車両や施設の整備を支援します。地域の移動を支える事業者の挑戦を、資金面から後押しします。</p>
+        </article>
+        <article class="business">
+          <h3>技術開発</h3>
+          <p>建設DX、測量・地質調査の高度化、施工の自動化など、鉄道建設の技術革新に取り組みます。現場で得た知見を、次の現場へ確実に引き継ぎます。</p>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="section" id="projects" aria-labelledby="projects-heading">
-    <div class="section-head">
-      <h2 id="projects-heading"><span class="en" aria-hidden="true">PROJECTS</span>建設プロジェクト</h2>
-      <a class="more" href="#projects">プロジェクト一覧</a>
-    </div>
-    <div class="project-list">
-      <article class="project">
-        <div class="project-meta"><span class="tag">施工中</span><span>芝山高速鉄道 遠新線</span></div>
-        <h3>○○トンネル新設工事</h3>
-        <p>発注者：芝山高速鉄道株式会社／施工者：なにする鉄道建設公団 ○○建設所。ご迷惑をおかけします。何をするかは、なにする公団が決めます。</p>
-      </article>
-      <article class="project">
-        <div class="project-meta"><span class="tag tag-plan">計画中</span><span>芝山旅客鉄道 博新線</span></div>
-        <h3>博新線 延伸区間の調査・設計</h3>
-        <p>地形・地質調査と基本設計を進めています。地域の皆さまへの説明会の日程は、お知らせ欄でご案内します。</p>
-      </article>
-      <article class="project">
-        <div class="project-meta"><span class="tag tag-done">完成</span><span>芝山貨物鐵道輸送</span></div>
-        <h3>コンテナ基地 拡張工事</h3>
-        <p>貨物輸送の拠点機能を強化するため、荷役設備と引き込み線の拡張を行いました。</p>
-      </article>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-heading">建設プロジェクト</h2>
+      </div>
+      <ul class="project-list">
+        <li class="project" data-status="active">
+          <p class="project-meta"><span class="status">施工中</span><span>芝山高速鉄道 遠新線</span></p>
+          <h3>○○トンネル新設工事</h3>
+          <p>発注者：芝山高速鉄道株式会社／施工者：なにする鉄道建設公団 ○○建設所。工事中はご迷惑をおかけします。</p>
+        </li>
+        <li class="project" data-status="plan">
+          <p class="project-meta"><span class="status">計画中</span><span>芝山旅客鉄道 博新線</span></p>
+          <h3>博新線 延伸区間の調査・設計</h3>
+          <p>地形・地質調査と基本設計を進めています。地域の皆さまへの説明会の日程は、お知らせ欄でご案内します。</p>
+        </li>
+        <li class="project" data-status="done">
+          <p class="project-meta"><span class="status">完成</span><span>芝山貨物鐵道輸送</span></p>
+          <h3>コンテナ基地 拡張工事</h3>
+          <p>貨物輸送の拠点機能を強化するため、荷役設備と引き込み線の拡張を行いました。</p>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section class="section section-navy" id="about" aria-labelledby="about-heading">
-    <div class="section-head light">
-      <h2 id="about-heading"><span class="en" aria-hidden="true">ABOUT NNSRTT</span>機構について</h2>
+  <section class="section" id="procurement" aria-labelledby="procurement-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="procurement-heading">調達・入札情報</h2>
+        <p class="section-note">公告・契約結果の詳細ページは準備中です。</p>
+      </div>
+      <ul class="notice-list">
+        <li><time class="num" datetime="2026-12-15">2026.12.15</time><span class="notice-cat">入札公告</span><span class="notice-title">遠新線 ○○工区 路盤工事の一般競争入札について</span></li>
+        <li><time class="num" datetime="2026-12-01">2026.12.01</time><span class="notice-cat">発注見通し</span><span class="notice-title">令和8年度 工事・業務の発注見通し</span></li>
+        <li><time class="num" datetime="2026-11-28">2026.11.28</time><span class="notice-cat">契約結果</span><span class="notice-title">博新線 地質調査業務の契約結果について</span></li>
+      </ul>
     </div>
-    <div class="about-grid">
-      <div>
-        <p class="about-lead">なにする鉄道建設公団は、鉄道建設と運輸施設整備支援を担う公団です。星は道しるべ、青は空、緑は大地。紋章に込めた「地平線へ延びる線路」の姿勢で、交通基盤の整備に取り組みます。</p>
+  </section>
+
+  <section class="section" id="recruit" aria-labelledby="recruit-heading">
+    <div class="wrap recruit">
+      <div class="section-head">
+        <h2 id="recruit-heading">採用情報</h2>
+      </div>
+      <div class="recruit-body">
+        <p>土木、電気、機械、事務。線路を地平線へ延ばす仕事に、あなたの力を貸してください。募集要項は準備中です。</p>
+        <a class="btn" href="#contact">採用について問い合わせる</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-heading">公団について</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-lead">なにする鉄道建設公団は、鉄道建設と運輸施設整備支援を担う公団です。星は道しるべ、青は空、緑は大地。紋章に込めた「地平線へ延びる線路」の姿勢で、交通基盤の整備に取り組みます。何をするかは、なにする公団が決めます。</p>
         <dl class="about-table">
           <div><dt>名称</dt><dd>なにする鉄道建設公団（NNSRTT）</dd></div>
           <div><dt>英名</dt><dd lang="en">NANISURU RAILWAY CONSTRUCTION, TRANSPORT AND TECHNOLOGY AGENCY</dd></div>
@@ -149,56 +231,30 @@
           <div><dt>現場組織</dt><dd>各建設所（○○建設所ほか）</dd></div>
         </dl>
       </div>
-      <nav aria-label="機構関連リンク">
-        <ul class="link-list">
-          <li><a href="#about">理事長あいさつ</a></li>
-          <li><a href="#about">組織図</a></li>
-          <li><a href="#about">沿革</a></li>
-          <li><a href="#procurement">財務・決算情報</a></li>
-          <li><a href="#recruit">採用情報</a></li>
-        </ul>
-      </nav>
-    </div>
-  </section>
-
-  <section class="section" id="procurement" aria-labelledby="procurement-heading">
-    <div class="section-head">
-      <h2 id="procurement-heading"><span class="en" aria-hidden="true">PROCUREMENT</span>調達・入札情報</h2>
-      <a class="more" href="#procurement">調達情報一覧</a>
-    </div>
-    <ul class="news-list">
-      <li><span class="news-cat cat-procurement">入札公告</span><time datetime="2026-12-15">2026年12月15日</time><a href="#">遠新線 ○○工区 路盤工事の一般競争入札について</a></li>
-      <li><span class="news-cat cat-procurement">発注見通し</span><time datetime="2026-12-01">2026年12月01日</time><a href="#">令和8年度 工事・業務の発注見通し</a></li>
-      <li><span class="news-cat cat-procurement">契約結果</span><time datetime="2026-11-28">2026年11月28日</time><a href="#">博新線 地質調査業務の契約結果について</a></li>
-    </ul>
-  </section>
-
-  <section class="section section-alt" id="recruit" aria-labelledby="recruit-heading">
-    <div class="recruit-box">
-      <div>
-        <h2 id="recruit-heading"><span class="en" aria-hidden="true">RECRUIT</span>採用情報</h2>
-        <p>土木、電気、機械、事務。線路を地平線へ延ばす仕事に、あなたの力を貸してください。</p>
-      </div>
-      <a class="btn btn-primary" href="#recruit">採用サイトへ</a>
     </div>
   </section>
 </main>
 
 <footer class="site-footer" id="contact">
-  <div class="footer-inner">
-    <a class="logo logo-footer" href="./" aria-label="NNSRTT なにする鉄道建設公団 トップページへ">
-      <img class="logo-img" src="logo-w.png" alt="NNSRTT なにする鉄道建設公団" width="1388" height="420">
-    </a>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="logo logo-footer" href="./" aria-label="NNSRTT なにする鉄道建設公団 トップページへ">
+        <img class="logo-img" src="logo-w.png" alt="NNSRTT なにする鉄道建設公団" width="1388" height="420">
+      </a>
+      <h2 class="footer-heading">お問い合わせ</h2>
+      <p>お問い合わせ窓口の連絡先は準備中です。</p>
+    </div>
     <nav class="footer-nav" aria-label="フッターナビゲーション">
-      <a href="#about">機構について</a>
-      <a href="#business">事業案内</a>
-      <a href="#projects">建設プロジェクト</a>
-      <a href="#procurement">調達・入札情報</a>
-      <a href="#info">広報・お知らせ</a>
-      <a href="#recruit">採用情報</a>
-      <a href="#contact">お問い合わせ</a>
+      <ul>
+        <li><a href="#info">お知らせ</a></li>
+        <li><a href="#business">事業案内</a></li>
+        <li><a href="#projects">建設プロジェクト</a></li>
+        <li><a href="#procurement">調達・入札情報</a></li>
+        <li><a href="#recruit">採用情報</a></li>
+        <li><a href="#about">公団について</a></li>
+      </ul>
     </nav>
-    <p class="copyright" lang="en">© NNSRTT — Nanisuru Railway Construction, Transport and Technology Agency</p>
+    <p class="copyright" lang="en">© NNSRTT Nanisuru Railway Construction, Transport and Technology Agency</p>
   </div>
 </footer>
 </body>
