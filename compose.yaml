@@ -1,0 +1,21 @@
+services:
+  web:
+    image: caddy:2-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/srv:ro
+
+  # スクリーンショット用。普段は起動しない: docker compose run --rm screenshot
+  screenshot:
+    profiles: ["screenshot"]
+    build: ./dev/screenshot
+    depends_on:
+      - web
+    environment:
+      LANG: C.UTF-8
+      BASE_URL: http://web
+    volumes:
+      - ./public:/srv:ro
+      - ./screenshots:/out
