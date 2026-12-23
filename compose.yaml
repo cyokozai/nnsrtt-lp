@@ -1,0 +1,22 @@
+services:
+  # サービス名を web にすると、Chromium から http://web/ が接続拒否になった（原因は未調査）ので caddy にしている
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/srv:ro
+
+  # スクリーンショット用。普段は起動しない: docker compose run --rm screenshot
+  screenshot:
+    profiles: ["screenshot"]
+    build: ./dev/screenshot
+    depends_on:
+      - caddy
+    environment:
+      LANG: C.UTF-8
+      BASE_URL: http://caddy
+    volumes:
+      - ./public:/srv:ro
+      - ./screenshots:/out
