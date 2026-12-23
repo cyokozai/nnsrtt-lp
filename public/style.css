@@ -7,12 +7,12 @@
   --navy: #0F1D3A;        /* 公団紺: 文字・地色 */
   --blue: #0B4EA2;        /* 機構青: 紋章の空・リンク */
   --green: #2F8F3E;       /* 軌道緑: 紋章の大地・地平線 */
-  --green-deep: #257332;  /* 白い文字を載せるボタンの地（白と 5.6:1） */
+  --green-deep: #257332;  /* 白い文字を載せるボタンの地（白と 5.9:1） */
   --green-deeper: #1D5C28;
   --white: #FFFFFF;
   --paper: #F0ECE0;       /* ガイドラインの淡色地 */
   --rule: #C9CED8;
-  --muted: #47506A;       /* 白地で 8.1:1、淡色地で 6.9:1 */
+  --muted: #47506A;       /* 白地で 8.0:1、淡色地で 6.8:1 */
   --on-navy-muted: #C4CCDA;
 
   --font-ja: "IBM Plex Sans JP", sans-serif;
@@ -187,7 +187,7 @@ html:not(.js-enabled) .nav-toggle { display: none; }
 
 .hero-text { display: grid; gap: 16px; }
 .hero h1 {
-  font-size: clamp(1.625rem, 1.1rem + 2.2vw, 2.625rem);
+  font-size: clamp(1.625rem, 1.1rem + 2.2vw, 2.375rem);
   line-height: 1.4;
   letter-spacing: 0.02em;
 }
@@ -200,7 +200,7 @@ html:not(.js-enabled) .nav-toggle { display: none; }
 }
 @media (min-width: 1024px) {
   .hero-text {
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1.75fr 1fr;
     align-items: end;
     gap: 48px;
   }
@@ -235,10 +235,24 @@ html:not(.js-enabled) .nav-toggle { display: none; }
   overflow: hidden;
   background: var(--blue);
 }
+.slide-frame picture { display: block; height: 100%; }
 .slide-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 55% 50%;   /* 狭い画面で左右を切るとき、橋が中央に残るように */
+}
+/* 差し替え用の絵は小さく描いて拡大し、ゲームの画面写真と同じ角ばった見た目にする */
+.slide-frame img.is-placeholder { image-rendering: pixelated; object-position: 50% 50%; }
+.slide-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 10px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .slide-frame::after {
   content: "";
@@ -513,18 +527,21 @@ html:not(.js-enabled) .nav-toggle { display: none; }
   text-decoration: none;
 }
 .footer-nav a:hover { text-decoration: underline; }
-.copyright {
+/* ページの一番下。架空の団体であることの表示と著作権表示 */
+.footer-bottom {
+  display: grid;
+  gap: 4px;
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.25);
-  font-family: var(--font-num);
-  font-size: 0.8125rem;
-  color: var(--on-navy-muted);
+  font-size: 0.875rem;
+  color: var(--on-navy-muted);   /* 紺地で 10.3:1 */
 }
+.copyright { font-family: var(--font-num); font-size: 0.8125rem; }
 @media (min-width: 900px) {
   .footer-inner { grid-template-columns: 1fr 1fr; column-gap: 56px; }
   .footer-nav { padding-top: 12px; }
   .footer-nav ul { grid-template-columns: repeat(3, auto); justify-content: start; }
-  .copyright { grid-column: 1 / -1; }
+  .footer-bottom { grid-column: 1 / -1; }
 }
 
 /* ---------- 動きを減らす設定 ---------- */

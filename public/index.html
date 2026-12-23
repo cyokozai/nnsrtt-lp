@@ -49,9 +49,23 @@
       <!-- スライドの一覧。写真に差し替えるときは、ここの img の src と alt を書き換える（README の「トップのスライド」） -->
       <section class="carousel" data-carousel aria-roledescription="carousel" aria-label="事業の紹介" data-testid="hero-carousel">
         <div class="carousel-slides" data-carousel-slides aria-live="polite">
-          <div class="slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 1 枚目: トンネルの施工">
+          <div class="slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 1 枚目: 鉄骨トラス橋と複線の高架">
             <div class="slide-frame">
-              <img src="slides/tunnel.svg" alt="山の斜面にトンネルの坑口があり、線路が坑口へ延びている絵" width="1600" height="900" fetchpriority="high">
+              <picture>
+                <source type="image/webp" srcset="slides/truss-bridge-1280.webp 1280w, slides/truss-bridge-1920.webp 1920w" sizes="(min-width: 1200px) 1120px, 100vw">
+                <img src="slides/truss-bridge-1280.jpg" alt="草原と川を背に、石積みの高架から鉄骨のトラス橋へ複線の線路が続いている、Minecraft の画面写真" width="1280" height="673" fetchpriority="high">
+              </picture>
+            </div>
+            <div class="slide-caption">
+              <h2 class="slide-title">鉄骨トラス橋と複線の高架</h2>
+              <p class="slide-desc">石積みの高架に続けて鉄骨のトラス橋を架け、複線の線路を通しています。</p>
+              <a class="slide-link" href="#business">鉄道建設の事業を見る</a>
+            </div>
+          </div>
+          <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 2 枚目: トンネルの施工" hidden>
+            <div class="slide-frame">
+              <img class="is-placeholder" src="slides/tunnel.png" alt="写真準備中のため、山の斜面のトンネルの坑口へ線路が延びている絵を表示しています" width="192" height="108" loading="lazy">
+              <span class="slide-badge" aria-hidden="true">写真準備中</span>
             </div>
             <div class="slide-caption">
               <h2 class="slide-title">トンネルの施工</h2>
@@ -59,9 +73,10 @@
               <a class="slide-link" href="#projects">施工中の工事を見る</a>
             </div>
           </div>
-          <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 2 枚目: 線路の敷設" hidden>
+          <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 3 枚目: 線路の敷設" hidden>
             <div class="slide-frame">
-              <img src="slides/track.svg" alt="地平線の一点に向かって線路がまっすぐ延びている絵" width="1600" height="900" loading="lazy">
+              <img class="is-placeholder" src="slides/track.png" alt="写真準備中のため、地平線の一点に向かって線路が延びている絵を表示しています" width="192" height="108" loading="lazy">
+              <span class="slide-badge" aria-hidden="true">写真準備中</span>
             </div>
             <div class="slide-caption">
               <h2 class="slide-title">線路の敷設</h2>
@@ -69,19 +84,10 @@
               <a class="slide-link" href="#business">鉄道建設の事業を見る</a>
             </div>
           </div>
-          <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 3 枚目: 橋梁の建設" hidden>
-            <div class="slide-frame">
-              <img src="slides/bridge.svg" alt="川の上にアーチ橋が架かり、橋の上を線路が通っている絵" width="1600" height="900" loading="lazy">
-            </div>
-            <div class="slide-caption">
-              <h2 class="slide-title">橋梁の建設</h2>
-              <p class="slide-desc">川や谷を越えるアーチ橋・高架橋を設計し、建設します。</p>
-              <a class="slide-link" href="#business">鉄道建設の事業を見る</a>
-            </div>
-          </div>
           <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 4 枚目: 駅と施設の整備" hidden>
             <div class="slide-frame">
-              <img src="slides/station.svg" alt="屋根のあるホームと駅舎、その手前を通る線路の絵" width="1600" height="900" loading="lazy">
+              <img class="is-placeholder" src="slides/station.png" alt="写真準備中のため、屋根のあるホームと駅舎、手前の線路の絵を表示しています" width="192" height="108" loading="lazy">
+              <span class="slide-badge" aria-hidden="true">写真準備中</span>
             </div>
             <div class="slide-caption">
               <h2 class="slide-title">駅と施設の整備</h2>
@@ -91,7 +97,8 @@
           </div>
           <div class="slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 枚中 5 枚目: 測量と調査" hidden>
             <div class="slide-frame">
-              <img src="slides/survey.svg" alt="草地に三脚の測量機が立ち、遠くの標尺を見通している絵" width="1600" height="900" loading="lazy">
+              <img class="is-placeholder" src="slides/survey.png" alt="写真準備中のため、草地に立つ三脚の測量機と遠くの標尺の絵を表示しています" width="192" height="108" loading="lazy">
+              <span class="slide-badge" aria-hidden="true">写真準備中</span>
             </div>
             <div class="slide-caption">
               <h2 class="slide-title">測量と調査</h2>
@@ -104,9 +111,9 @@
         <div class="carousel-controls" data-carousel-controls hidden>
           <p class="carousel-counter num" data-carousel-counter aria-hidden="true">1 / 5</p>
           <div class="carousel-dots" role="group" aria-label="表示するスライドを選ぶ">
-            <button type="button" class="carousel-dot" data-carousel-dot aria-label="1 枚目: トンネルの施工" aria-current="true"></button>
-            <button type="button" class="carousel-dot" data-carousel-dot aria-label="2 枚目: 線路の敷設"></button>
-            <button type="button" class="carousel-dot" data-carousel-dot aria-label="3 枚目: 橋梁の建設"></button>
+            <button type="button" class="carousel-dot" data-carousel-dot aria-label="1 枚目: 鉄骨トラス橋と複線の高架" aria-current="true"></button>
+            <button type="button" class="carousel-dot" data-carousel-dot aria-label="2 枚目: トンネルの施工"></button>
+            <button type="button" class="carousel-dot" data-carousel-dot aria-label="3 枚目: 線路の敷設"></button>
             <button type="button" class="carousel-dot" data-carousel-dot aria-label="4 枚目: 駅と施設の整備"></button>
             <button type="button" class="carousel-dot" data-carousel-dot aria-label="5 枚目: 測量と調査"></button>
           </div>
@@ -254,7 +261,10 @@
         <li><a href="#about">公団について</a></li>
       </ul>
     </nav>
-    <p class="copyright" lang="en">© NNSRTT Nanisuru Railway Construction, Transport and Technology Agency</p>
+    <div class="footer-bottom">
+      <p class="fiction-note">なにする鉄道建設公団（NNSRTT）は架空の団体です。実在の団体・事業とは関係ありません。</p>
+      <p class="copyright" lang="en">© NNSRTT Nanisuru Railway Construction, Transport and Technology Agency</p>
+    </div>
   </div>
 </footer>
 </body>

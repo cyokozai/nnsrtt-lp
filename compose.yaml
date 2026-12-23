@@ -33,3 +33,14 @@ services:
     environment:
       LANG: C.UTF-8
       BASE_URL: http://caddy
+
+  # スライドの画像を作る: docker compose --profile screenshot run --rm --build images
+  images:
+    profiles: ["screenshot"]
+    build: ./dev/screenshot
+    image: nnsrtt-lp-devtools
+    command: ["node", "images.mjs"]
+    volumes:
+      - ./dev/photos:/photos:ro
+      - ./dev/placeholders:/placeholders:ro
+      - ./public/slides:/out
