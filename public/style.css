@@ -186,21 +186,21 @@ html:not(.js-enabled) .nav-toggle { display: none; }
 .hero { padding-top: 40px; }
 
 .hero-text { display: grid; gap: 16px; }
+/* 文語の見出し。字間を広めにとり、「万里の鉄路、」と「いざ敷かん。」の間でだけ折る */
 .hero h1 {
-  font-size: clamp(1.625rem, 1.1rem + 2.2vw, 2.375rem);
-  line-height: 1.4;
-  letter-spacing: 0.02em;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 3.25rem);
+  line-height: 1.35;
+  letter-spacing: 0.14em;
 }
-.hero-br { display: none; }
+.hero-phrase { display: inline-block; }
 .hero-lead { color: var(--muted); max-width: 34em; }
 
 @media (min-width: 768px) {
   .hero { padding-top: 56px; }
-  .hero-br { display: inline; }
 }
 @media (min-width: 1024px) {
   .hero-text {
-    grid-template-columns: 1.75fr 1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: end;
     gap: 48px;
   }
@@ -540,7 +540,7 @@ html:not(.js-enabled) .nav-toggle { display: none; }
 @media (min-width: 900px) {
   .footer-inner { grid-template-columns: 1fr 1fr; column-gap: 56px; }
   .footer-nav { padding-top: 12px; }
-  .footer-nav ul { grid-template-columns: repeat(3, auto); justify-content: start; }
+  .footer-nav ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-bottom { grid-column: 1 / -1; }
 }
 
