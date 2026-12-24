@@ -28,7 +28,7 @@ Playwright（`mcr.microsoft.com/playwright:v1.66.1-noble`）を使う。撮影�
 
 ## スライドの動きの確認
 
-トップのスライド（自動送り・ボタン・キー・スワイプ・一時停止・reduced motion・JS なし）と、コンソールのエラー・404 を確かめる。
+トップのスライド（自動送り・ボタン・キー・スワイプ・一時停止・reduced motion・JS なし）と見出しのレタリング、コンソールのエラー・404 を確かめる。
 
 ```sh
 docker compose up -d
@@ -57,3 +57,11 @@ docker compose --profile screenshot run --rm --build e2e   # dev/screenshot/caro
 推奨: 横長で縦横比 2:1 前後（約 1.9:1 の画面写真でよい）、幅 1920px 以上。広い画面では 2:1、幅 600px 未満では 4:3 で切り抜く（中央より少し右を残す）。写真の上に文字は重ねない（説明は写真の下に出す）。
 
 差し替え用の絵は `dev/placeholders/*.svg` が元で、同じ `images` のコマンドで 192×108 の PNG にし、ページでは拡大して角ばった絵として見せている。
+
+## 見出しのレタリング
+
+トップの見出し「万里の鉄路、いざ敷かん。」は、筆文字の画像（`public/hero/heading-1200.webp`、`heading-1800.webp`）で見せている。この画像は、手で置いた骨組みをブラウザの canvas で筆の跡として描いたもの。作るためのスクリプトはこのリポジトリに入れていない（フォントの字形は使っていない）。
+
+- 画像は透明度だけを使う。CSS の `mask-image` で字の形に切り抜き、色は `style.css` の `background-color`（公団紺）で付ける
+- `h1` の文字は読み上げと検索のために残してある。画像が読めないときは、この文字の見出しが見える
+- 差し替えるときは、字の外が透明な PNG を `dev/lettering/heading.png` に置き（git 管理外）、上の `images` のコマンドを実行する。縦横比が変わったら、`style.css` の `aspect-ratio`（今は 1800 / 810）も合わせる
