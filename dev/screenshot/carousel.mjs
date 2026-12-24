@@ -1,4 +1,4 @@
-// トップのスライドの動きと、コンソールのエラー・404 を確かめる。
+// トップのスライドの動きと、見出しのレタリング、コンソールのエラー・404 を確かめる。
 // 実行: docker compose --profile screenshot run --rm --build e2e
 import { chromium } from "playwright";
 
@@ -134,6 +134,76 @@ try {
     check("JS なし: 1 枚目だけが見える", firstVisible && visibleCount === 1, `visible=${visibleCount}`);
     check("JS なし: お知らせの見出しが見える", await page.locator("#info-heading").isVisible());
     await context.close();
+  }
+
+  // 5. 見出しのレタリング（筆文字の画像を CSS の mask で見せ、h1 の文字は読み上げ用に残す）
+  {
+    const HEADING = "万里の鉄路、いざ敷かん。";
+    for (const file of ["hero/heading-1200.webp", "hero/heading-1800.webp"]) {
+      const r = await (await browser.newContext()).request.get(`${base}/${file}`);
+      check(`レタリング: ${file} が 200 で読める`, r.status() === 200 && (r.headers()["content-type"] ?? "").includes("image/webp"),
+        `${r.status()} ${r.headers()["content-type"]}`);
+    }
+
+    const inspect = (page) => page.evaluate(() => {
+      const h1 = document.querySelector("#hero-heading");
+      const text = h1.querySelector(".hero-title-text");
+      const before = getComputedStyle(h1, "::before");
+      const mask = before.maskImage || before.webkitMaskImage || "";
+      const box = h1.getBoundingClientRect();
+      const tbox = text ? text.getBoundingClientRect() : { width: 0, height: 0 };
+      const ts = text ? getComputedStyle(text) : null;
+      return {
+        text: h1.textContent.trim(),
+        lettering: mask.includes("heading-") && before.content !== "none",
+        width: box.width, height: box.height, right: box.right,
+        textWidth: tbox.width, textDisplay: ts?.display, textVisibility: ts?.visibility,
+        scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth,
+      };
+    });
+
+    for (const width of [375, 768, 1280]) {
+      const { context, page, errors } = await open({ viewport: { width, height: 900 } });
+      const s = await inspect(page);
+      check(`レタリング ${width}: h1 の文字が残っている`, s.text === HEADING, s.text);
+      check(`レタリング ${width}: 見出しとして名前が読める`,
+        (await page.getByRole("heading", { level: 1, name: /^万里の鉄路、\s*いざ敷かん。$/ }).count()) === 1);
+      check(`レタリング ${width}: 画像を見出しとして表示している`, s.lettering);
+      check(`レタリング ${width}: 文字は display:none / visibility:hidden で隠していない`,
+        s.textDisplay !== "none" && s.textVisibility !== "hidden", `${s.textDisplay} ${s.textVisibility}`);
+      check(`レタリング ${width}: 縦横比 20:9 前後で高さがある`, s.height > 0 && Math.abs(s.width / s.height - 2.2) < 0.35,
+        `${Math.round(s.width)}x${Math.round(s.height)}`);
+      check(`レタリング ${width}: 画面からはみ出さない`, s.right <= width, `right=${Math.round(s.right)}`);
+      check(`レタリング ${width}: 横スクロールが出ない`, s.scrollWidth <= s.innerWidth, `${s.scrollWidth} > ${s.innerWidth}`);
+      if (width === 1280) check("レタリング 1280: 幅 480px 以上で主役の大きさ", s.width >= 480, `${Math.round(s.width)}`);
+      check(`レタリング ${width}: エラー無し`, errors.length === 0, errors.join(" | "));
+      await context.close();
+    }
+
+    // JS なしでも見出しが見える（レタリングは CSS だけで出る）
+    {
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+      const page = await context.newPage();
+      await page.goto(base + "/", { waitUntil: "networkidle" });
+      const s = await inspect(page);
+      check("JS なし: 見出しが見える", (await page.locator("#hero-heading").isVisible()) && s.height > 0);
+      check("JS なし: レタリングが出る", s.lettering);
+      await context.close();
+    }
+
+    // 画像が読めないときは、今の書体の見出しが見える
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const page = await context.newPage();
+      await page.route(/\/hero\/heading-\d+\.webp$/, (route) => route.abort());
+      await page.goto(base + "/", { waitUntil: "networkidle" });
+      await page.waitForTimeout(300);
+      const s = await inspect(page);
+      check("画像なし: レタリングを外す", !s.lettering);
+      check("画像なし: 文字の見出しが見える", s.textWidth > 200 && (await page.locator("#hero-heading").isVisible()),
+        `textWidth=${Math.round(s.textWidth)}`);
+      await context.close();
+    }
   }
 } catch (e) {
   console.log(`FAIL 例外: ${e.message}`);

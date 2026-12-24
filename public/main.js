@@ -37,6 +37,14 @@
     });
   }
 
+  /* 見出しのレタリング: 画像が読めなければ、文字の見出しに戻す（style.css の is-lettering-failed） */
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle) {
+    const probe = new Image();
+    probe.addEventListener('error', () => heroTitle.classList.add('is-lettering-failed'));
+    probe.src = window.devicePixelRatio > 1 ? 'hero/heading-1800.webp' : 'hero/heading-1200.webp';
+  }
+
   /* トップのスライド */
   const INTERVAL = 8000;
   const SWIPE_MIN = 40;

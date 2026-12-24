@@ -193,6 +193,36 @@ html:not(.js-enabled) .nav-toggle { display: none; }
   letter-spacing: 0.14em;
 }
 .hero-phrase { display: inline-block; }
+
+/* 見出しのレタリング。透過画像を mask にして、色は background-color で付ける（白地なので公団紺）。
+   mask が使えない環境と、画像が読めなかったとき（main.js が is-lettering-failed を付ける）は上の文字の見出しのまま */
+@supports (mask-image: url(x)) or (-webkit-mask-image: url(x)) {
+  .hero-title:not(.is-lettering-failed) {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 1800 / 810; /* 画像の縦横比。読み込み前から高さを取り、ずれを出さない */
+  }
+  .hero-title:not(.is-lettering-failed)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--navy);
+    -webkit-mask: url("hero/heading-1200.webp") center / contain no-repeat;
+    -webkit-mask-image: -webkit-image-set(url("hero/heading-1200.webp") 1x, url("hero/heading-1800.webp") 2x);
+    mask: url("hero/heading-1200.webp") center / contain no-repeat;
+    mask-image: image-set(url("hero/heading-1200.webp") 1x, url("hero/heading-1800.webp") 2x);
+  }
+  /* 文字は画面からは隠し、読み上げには残す（display:none / visibility:hidden は使わない） */
+  .hero-title:not(.is-lettering-failed) .hero-title-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .hero-lead { color: var(--muted); max-width: 34em; }
 
 @media (min-width: 768px) {
