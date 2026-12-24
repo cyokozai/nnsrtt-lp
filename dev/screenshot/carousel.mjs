@@ -180,6 +180,35 @@ try {
       await context.close();
     }
 
+    // 実際に紺の字が描かれているか（h1 を撮って、公団紺に近い画素の割合を数える）。
+    // 対照として ::before の色を透明にすると割合が落ちることも見て、ものさしが効いていることを確かめる
+    {
+      const { context, page } = await open({ viewport: { width: 1280, height: 900 } });
+      const inkRatio = async () => {
+        const png = (await page.locator("#hero-heading").screenshot()).toString("base64");
+        return page.evaluate(async (b64) => {
+          const img = new Image();
+          img.src = `data:image/png;base64,${b64}`;
+          await img.decode();
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const { data } = ctx.getImageData(0, 0, c.width, c.height);
+          let ink = 0;
+          for (let i = 0; i < data.length; i += 4) if (data[i] < 60 && data[i + 1] < 70 && data[i + 2] < 110) ink += 1;
+          return ink / (data.length / 4);
+        }, png);
+      };
+      const ratio = await inkRatio();
+      check("レタリング: 見出しの枠に紺の字が描かれている（5% 以上）", ratio > 0.05, `${(ratio * 100).toFixed(1)}%`);
+      await page.addStyleTag({ content: ".hero-title::before { background-color: transparent !important; }" });
+      const control = await inkRatio();
+      check("レタリング: 対照（色を透明に）では字が消える（1% 未満）", control < 0.01, `${(control * 100).toFixed(1)}%`);
+      await context.close();
+    }
+
     // JS なしでも見出しが見える（レタリングは CSS だけで出る）
     {
       const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
