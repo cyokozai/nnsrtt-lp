@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#0B4EA2"/>
+  <polygon fill="#FFF" points="1380.0,106.0 1390.3,135.8 1421.8,136.4 1396.7,155.4 1405.9,185.6 1380.0,167.6 1354.1,185.6 1363.3,155.4 1338.2,136.4 1369.7,135.8"/>
+  <path d="M0 520 Q800 440 1600 520 V900 H0 Z" fill="#2F8F3E"/>
+  <path d="M0 516 Q800 436 1600 516" fill="none" stroke="#FFF" stroke-width="12"/>
+  <rect x="120" y="360" width="460" height="250" fill="#0F1D3A"/>
+  <path d="M180 420 H520 M180 470 H520" stroke="#FFF" stroke-width="8" opacity=".5"/>
+  <path d="M80 330 H1480 L1440 380 H120 Z" fill="#FFF"/>
+  <path d="M220 380 V640 M560 380 V640 M900 380 V640 M1240 380 V640" stroke="#FFF" stroke-width="16"/>
+  <rect x="60" y="640" width="1480" height="60" fill="#F0ECE0"/>
+  <path d="M60 655 H1540" stroke="#0B4EA2" stroke-width="8"/>
+  <path d="M0 770 H1600 M0 850 H1600" stroke="#FFF" stroke-width="14"/>
+  <path d="M60 760 V860 M200 760 V860 M340 760 V860 M480 760 V860 M620 760 V860 M760 760 V860 M900 760 V860 M1040 760 V860 M1180 760 V860 M1320 760 V860 M1460 760 V860" stroke="#FFF" stroke-width="14" opacity=".55"/>
+</svg>

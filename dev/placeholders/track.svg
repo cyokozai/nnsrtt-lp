@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#0B4EA2"/>
+  <polygon fill="#FFF" points="800.0,110.0 814.1,150.6 857.1,151.5 822.8,177.4 835.3,218.5 800.0,194.0 764.7,218.5 777.2,177.4 742.9,151.5 785.9,150.6"/>
+  <path d="M0 540 Q800 450 1600 540 V900 H0 Z" fill="#2F8F3E"/>
+  <path d="M0 536 Q800 446 1600 536" fill="none" stroke="#FFF" stroke-width="14"/>
+  <path d="M300 900 L740 500 M1300 900 L860 500" fill="none" stroke="#FFF" stroke-width="10" opacity=".45"/>
+  <path d="M560 900 L785 492 M1040 900 L815 492" stroke="#FFF" stroke-width="18"/>
+  <path d="M770 515 H830 M752 548 H848 M728 590 H872 M698 645 H902 M660 715 H940 M610 805 H990 M550 900 H1050" stroke="#FFF" stroke-width="14"/>
+  <path d="M420 900 V560 M420 590 H500 M1180 900 V560 M1100 590 H1180 M600 640 V500 M600 520 H650 M1000 640 V500 M950 520 H1000" fill="none" stroke="#FFF" stroke-width="10"/>
+</svg>
