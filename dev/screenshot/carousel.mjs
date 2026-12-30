@@ -234,6 +234,27 @@ try {
       await context.close();
     }
   }
+
+  // 6. 2 枚目は仮の絵ではなく本物の写真（駅）。1 枚目と 2 枚目が写真、残りは仮の絵
+  {
+    const { context, page } = await open();
+    const slides = page.locator("[data-carousel-slide]");
+    const second = slides.nth(1);
+    const label = (await second.getAttribute("aria-label")) ?? "";
+    check("2 枚目の名前が「5 枚中 2 枚目: 駅」で始まる", label.startsWith("5 枚中 2 枚目: 駅"), label);
+    check("2 枚目は仮の絵（is-placeholder）でも「写真準備中」の札付きでもない",
+      (await second.locator(".is-placeholder, .slide-badge").count()) === 0);
+    const src = await second.locator("img").first().getAttribute("src");
+    const res = await page.request.get(new URL(src ?? "", base + "/").href);
+    check("2 枚目の画像が 200 で読める", res.status() === 200 && (res.headers()["content-type"] ?? "").startsWith("image/"), `${src} ${res.status()}`);
+    check("2 枚目は <picture>（WebP と JPEG）", (await second.locator("picture source[type='image/webp']").count()) === 1);
+    check("2 枚目の画像は遅延読み込み", (await second.locator("img").first().getAttribute("loading")) === "lazy");
+    const placeholders = await page.locator("[data-carousel-slide] .is-placeholder").count();
+    check("仮の絵は 3〜5 枚目の 3 枚だけ", placeholders === 3, String(placeholders));
+    const dot = await page.locator("[data-carousel-dot]").nth(1).getAttribute("aria-label");
+    check("2 番目の印の名前が「2 枚目: 駅」で始まる", (dot ?? "").startsWith("2 枚目: 駅"), String(dot));
+    await context.close();
+  }
 } catch (e) {
   console.log(`FAIL 例外: ${e.message}`);
   failed += 1;
