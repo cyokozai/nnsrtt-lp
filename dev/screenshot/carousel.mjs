@@ -235,24 +235,30 @@ try {
     }
   }
 
-  // 6. 2 枚目は仮の絵ではなく本物の写真（駅）。1 枚目と 2 枚目が写真、残りは仮の絵
+  // 6. 2 枚目（駅）と 3 枚目（線路）は仮の絵ではなく本物の写真。1〜3 枚目が写真、残りは仮の絵
   {
     const { context, page } = await open();
     const slides = page.locator("[data-carousel-slide]");
-    const second = slides.nth(1);
-    const label = (await second.getAttribute("aria-label")) ?? "";
-    check("2 枚目の名前が「5 枚中 2 枚目: 駅」で始まる", label.startsWith("5 枚中 2 枚目: 駅"), label);
-    check("2 枚目は仮の絵（is-placeholder）でも「写真準備中」の札付きでもない",
-      (await second.locator(".is-placeholder, .slide-badge").count()) === 0);
-    const src = await second.locator("img").first().getAttribute("src");
-    const res = await page.request.get(new URL(src ?? "", base + "/").href);
-    check("2 枚目の画像が 200 で読める", res.status() === 200 && (res.headers()["content-type"] ?? "").startsWith("image/"), `${src} ${res.status()}`);
-    check("2 枚目は <picture>（WebP と JPEG）", (await second.locator("picture source[type='image/webp']").count()) === 1);
-    check("2 枚目の画像は遅延読み込み", (await second.locator("img").first().getAttribute("loading")) === "lazy");
+    const photos = [
+      { index: 1, n: 2, name: "駅" },
+      { index: 2, n: 3, name: "線路" },
+    ];
+    for (const { index, n, name } of photos) {
+      const slide = slides.nth(index);
+      const label = (await slide.getAttribute("aria-label")) ?? "";
+      check(`${n} 枚目の名前が「5 枚中 ${n} 枚目: ${name}」で始まる`, label.startsWith(`5 枚中 ${n} 枚目: ${name}`), label);
+      check(`${n} 枚目は仮の絵（is-placeholder）でも「写真準備中」の札付きでもない`,
+        (await slide.locator(".is-placeholder, .slide-badge").count()) === 0);
+      const src = await slide.locator("img").first().getAttribute("src");
+      const res = await page.request.get(new URL(src ?? "", base + "/").href);
+      check(`${n} 枚目の画像が 200 で読める`, res.status() === 200 && (res.headers()["content-type"] ?? "").startsWith("image/"), `${src} ${res.status()}`);
+      check(`${n} 枚目は <picture>（WebP と JPEG）`, (await slide.locator("picture source[type='image/webp']").count()) === 1);
+      check(`${n} 枚目の画像は遅延読み込み`, (await slide.locator("img").first().getAttribute("loading")) === "lazy");
+      const dot = await page.locator("[data-carousel-dot]").nth(index).getAttribute("aria-label");
+      check(`${n} 番目の印の名前が「${n} 枚目: ${name}」で始まる`, (dot ?? "").startsWith(`${n} 枚目: ${name}`), String(dot));
+    }
     const placeholders = await page.locator("[data-carousel-slide] .is-placeholder").count();
-    check("仮の絵は 3〜5 枚目の 3 枚だけ", placeholders === 3, String(placeholders));
-    const dot = await page.locator("[data-carousel-dot]").nth(1).getAttribute("aria-label");
-    check("2 番目の印の名前が「2 枚目: 駅」で始まる", (dot ?? "").startsWith("2 枚目: 駅"), String(dot));
+    check("仮の絵は 4・5 枚目の 2 枚だけ", placeholders === 2, String(placeholders));
     await context.close();
   }
 } catch (e) {
