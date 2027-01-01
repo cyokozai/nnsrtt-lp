@@ -235,7 +235,7 @@ try {
     }
   }
 
-  // 6. 2 枚目（駅）・3 枚目（線路）・4 枚目（トンネル）は仮の絵ではなく本物の写真。1〜4 枚目が写真、5 枚目だけ仮の絵
+  // 6. 2 枚目（駅）・3 枚目（線路）・4 枚目（トンネル）・5 枚目（測量）は仮の絵ではなく本物の写真。5 枚すべてが写真で、仮の絵は 0 枚
   {
     const { context, page } = await open();
     const slides = page.locator("[data-carousel-slide]");
@@ -243,6 +243,7 @@ try {
       { index: 1, n: 2, name: "駅" },
       { index: 2, n: 3, name: "線路" },
       { index: 3, n: 4, name: "トンネル" },
+      { index: 4, n: 5, name: "測量" },
     ];
     for (const { index, n, name } of photos) {
       const slide = slides.nth(index);
@@ -259,9 +260,9 @@ try {
       check(`${n} 番目の印の名前が「${n} 枚目: ${name}」で始まる`, (dot ?? "").startsWith(`${n} 枚目: ${name}`), String(dot));
     }
     const placeholders = await page.locator("[data-carousel-slide] .is-placeholder").count();
-    check("仮の絵は 5 枚目の 1 枚だけ", placeholders === 1, String(placeholders));
-    const fifth = slides.nth(4);
-    check("仮の絵の 1 枚は 5 枚目（測量）", (await fifth.locator(".is-placeholder").count()) === 1);
+    check("仮の絵は 0 枚（5 枚すべてが写真）", placeholders === 0, String(placeholders));
+    check("5 枚すべてが <picture>（WebP と JPEG）", (await page.locator("[data-carousel-slide] picture source[type='image/webp']").count()) === 5);
+    check("「写真準備中」の札は 1 つも無い", (await page.locator(".slide-badge").count()) === 0);
     // 1 枚目は新しい橋の写真。高架は写っていないので、名前に「高架」を含めない
     const first = slides.nth(0);
     const firstLabel = (await first.getAttribute("aria-label")) ?? "";
