@@ -235,13 +235,14 @@ try {
     }
   }
 
-  // 6. 2 枚目（駅）と 3 枚目（線路）は仮の絵ではなく本物の写真。1〜3 枚目が写真、残りは仮の絵
+  // 6. 2 枚目（駅）・3 枚目（線路）・4 枚目（トンネル）は仮の絵ではなく本物の写真。1〜4 枚目が写真、5 枚目だけ仮の絵
   {
     const { context, page } = await open();
     const slides = page.locator("[data-carousel-slide]");
     const photos = [
       { index: 1, n: 2, name: "駅" },
       { index: 2, n: 3, name: "線路" },
+      { index: 3, n: 4, name: "トンネル" },
     ];
     for (const { index, n, name } of photos) {
       const slide = slides.nth(index);
@@ -258,7 +259,19 @@ try {
       check(`${n} 番目の印の名前が「${n} 枚目: ${name}」で始まる`, (dot ?? "").startsWith(`${n} 枚目: ${name}`), String(dot));
     }
     const placeholders = await page.locator("[data-carousel-slide] .is-placeholder").count();
-    check("仮の絵は 4・5 枚目の 2 枚だけ", placeholders === 2, String(placeholders));
+    check("仮の絵は 5 枚目の 1 枚だけ", placeholders === 1, String(placeholders));
+    const fifth = slides.nth(4);
+    check("仮の絵の 1 枚は 5 枚目（測量）", (await fifth.locator(".is-placeholder").count()) === 1);
+    // 1 枚目は新しい橋の写真。高架は写っていないので、名前に「高架」を含めない
+    const first = slides.nth(0);
+    const firstLabel = (await first.getAttribute("aria-label")) ?? "";
+    check("1 枚目の名前が「5 枚中 1 枚目: 鉄骨トラス橋と複線の線路」で始まる", firstLabel.startsWith("5 枚中 1 枚目: 鉄骨トラス橋と複線の線路"), firstLabel);
+    const firstDot = await page.locator("[data-carousel-dot]").nth(0).getAttribute("aria-label");
+    check("1 番目の印の名前が「1 枚目: 鉄骨トラス橋と複線の線路」", firstDot === "1 枚目: 鉄骨トラス橋と複線の線路", String(firstDot));
+    check("1 枚目の題・名前・印に「高架」を含めない",
+      !firstLabel.includes("高架") && !String(firstDot).includes("高架") && !(await first.locator(".slide-title").innerText()).includes("高架"));
+    check("1 枚目は先読み（fetchpriority=high）で、遅延読み込みではない",
+      (await first.locator("img").first().getAttribute("fetchpriority")) === "high" && (await first.locator("img").first().getAttribute("loading")) === null);
     await context.close();
   }
 } catch (e) {
