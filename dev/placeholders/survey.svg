@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#0B4EA2"/>
+  <polygon fill="#FFF" points="330.0,116.0 340.3,145.8 371.8,146.4 346.7,165.4 355.9,195.6 330.0,177.6 304.1,195.6 313.3,165.4 288.2,146.4 319.7,145.8"/>
+  <path d="M0 560 Q800 480 1600 560 V900 H0 Z" fill="#2F8F3E"/>
+  <path d="M0 556 Q800 476 1600 556" fill="none" stroke="#FFF" stroke-width="12"/>
+  <path d="M640 470 L1330 540" stroke="#FFF" stroke-width="5" stroke-dasharray="22 18"/>
+  <path d="M1330 640 V430" stroke="#FFF" stroke-width="12"/>
+  <path d="M1330 430 H1410 V480 H1330 Z" fill="#FFF"/>
+  <path d="M1000 600 V500 M1000 500 H1050 V530 H1000" fill="none" stroke="#FFF" stroke-width="8"/>
+  <path d="M620 520 L480 860 M640 520 L650 880 M660 520 L800 860" stroke="#FFF" stroke-width="16"/>
+  <rect x="580" y="490" width="120" height="40" fill="#FFF"/>
+  <rect x="600" y="400" width="80" height="90" fill="#0F1D3A" stroke="#FFF" stroke-width="10"/>
+  <rect x="560" y="425" width="160" height="36" fill="#FFF"/>
+  <circle cx="560" cy="443" r="14" fill="#0F1D3A"/>
+  <path d="M230 900 V640 M230 640 H300 V680 H230" fill="none" stroke="#FFF" stroke-width="10"/>
+</svg>

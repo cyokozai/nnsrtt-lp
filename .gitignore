@@ -1,0 +1,8 @@
+screenshots/
+node_modules/
+# 写真の元ファイル（重いので置かない。軽い版を public/slides/ に作って置く）
+dev/photos/*
+!dev/photos/.gitkeep
+# 見出しのレタリングの元ファイル（軽い版を public/hero/ に作って置く）
+dev/lettering/*
+!dev/lettering/.gitkeep

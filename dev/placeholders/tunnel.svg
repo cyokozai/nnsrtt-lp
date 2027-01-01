@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#0B4EA2"/>
+  <polygon fill="#FFF" points="260.0,124.0 270.8,155.1 303.7,155.8 277.5,175.7 287.0,207.2 260.0,188.4 233.0,207.2 242.5,175.7 216.3,155.8 249.2,155.1"/>
+  <path d="M0 600 Q800 520 1600 600 V900 H0 Z" fill="#2F8F3E"/>
+  <path d="M700 640 C760 360 980 250 1180 250 C1380 250 1520 330 1600 400 V900 H700 Z" fill="#257332"/>
+  <path d="M0 596 Q800 516 1600 596" fill="none" stroke="#FFF" stroke-width="12"/>
+  <path d="M1500 250 V60 M1380 80 H1560 M1500 60 L1380 80 M1500 60 L1560 80 M1420 80 V170" fill="none" stroke="#FFF" stroke-width="8"/>
+  <rect x="1405" y="170" width="30" height="26" fill="#FFF"/>
+  <path d="M900 660 V520 A170 170 0 0 1 1240 520 V660 Z" fill="#0F1D3A"/>
+  <path d="M900 660 V520 A170 170 0 0 1 1240 520 V660" fill="none" stroke="#FFF" stroke-width="20"/>
+  <path d="M870 660 V500 M1270 660 V500 M870 540 H1270 M870 600 H1270 M870 500 L1270 600 M1270 500 L870 600" fill="none" stroke="#FFF" stroke-width="5" opacity=".55"/>
+  <path d="M1040 660 L300 900 M1100 660 L760 900" stroke="#FFF" stroke-width="14"/>
+  <path d="M1010 690 H1110 M920 730 H1090 M800 780 H1060 M640 840 H1020" stroke="#FFF" stroke-width="12"/>
+</svg>
