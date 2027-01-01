@@ -533,6 +533,22 @@ html:not(.js-enabled) .nav-toggle { display: none; }
   text-decoration: none;
 }
 .btn:hover { background: var(--green-deeper); }
+/* 副のボタン: 枠だけ。主（塗り）と並べて使う */
+.btn-outline {
+  background: var(--white);
+  color: var(--green-deep);
+  box-shadow: inset 0 0 0 2px var(--green-deep);
+}
+.btn-outline:hover { background: var(--paper); color: var(--green-deeper); box-shadow: inset 0 0 0 2px var(--green-deeper); }
+.recruit-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* 公団について */
 .about-grid { display: grid; gap: 32px; }

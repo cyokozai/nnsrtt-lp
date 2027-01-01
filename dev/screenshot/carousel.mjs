@@ -312,6 +312,33 @@ try {
       await c.context.close();
     }
   }
+  // 8. 採用情報: 採用動画への外部リンク（属性だけ見る。YouTube へは通信しない）
+  {
+    const { context, page } = await open();
+    await page.route(/youtube\.com/, (route) => route.abort());
+    const video = page.locator("#recruit").getByRole("link", { name: /^採用動画を見る/ });
+    check("採用情報に「採用動画を見る」で始まるリンクが 1 つ", (await video.count()) === 1, String(await video.count()));
+    check("採用動画: href が指定の YouTube", (await video.getAttribute("href")) === "https://www.youtube.com/watch?v=dQw4w9WgXcQ", String(await video.getAttribute("href")));
+    check("採用動画: target=_blank", (await video.getAttribute("target")) === "_blank");
+    const rel = ((await video.getAttribute("rel")) ?? "").split(/\s+/);
+    check("採用動画: rel に noopener と noreferrer", rel.includes("noopener") && rel.includes("noreferrer"), rel.join(" "));
+    check("採用動画: 名前に「新しいタブ」を含む", ((await video.getAttribute("aria-label")) ?? (await video.innerText())).includes("新しいタブ")
+      || (await video.evaluate((a) => a.textContent)).includes("新しいタブ"));
+    check("採用動画: iframe の埋め込みは無い", (await page.locator("#recruit iframe").count()) === 0);
+    check("採用動画: 主のボタン「採用について問い合わせる」が残る", (await page.locator("#recruit a.btn[href='#contact']").count()) === 1);
+    await context.close();
+    for (const width of [375, 768, 1280]) {
+      const c = await open({ viewport: { width, height: 900 } });
+      const s = await c.page.evaluate(() => {
+        const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right }; };
+        const links = [...document.querySelectorAll("#recruit .recruit-body a")].map(box);
+        return { sw: document.documentElement.scrollWidth, iw: window.innerWidth, links };
+      });
+      check(`採用動画 ${width}: 横スクロールが出ない`, s.sw <= s.iw, `${s.sw} > ${s.iw}`);
+      check(`採用動画 ${width}: 2 つのボタンが画面内`, s.links.length === 2 && s.links.every((b) => b.l >= 0 && b.r <= s.iw), JSON.stringify(s.links));
+      await c.context.close();
+    }
+  }
 } catch (e) {
   console.log(`FAIL 例外: ${e.message}`);
   failed += 1;
