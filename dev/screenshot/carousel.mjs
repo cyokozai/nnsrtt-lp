@@ -275,6 +275,43 @@ try {
       (await first.locator("img").first().getAttribute("fetchpriority")) === "high" && (await first.locator("img").first().getAttribute("loading")) === null);
     await context.close();
   }
+
+  // 7. お知らせと建設プロジェクトは、利用者から届いた正しい情報だけ
+  {
+    const REMAINING = [
+      "芝鉄博之駅の駅舎", "新原駅の駅舎とホーム", "博新線 ゲイティ臨海公園 - 新原間の複線化",
+      "野田追分駅の駅舎とホーム", "深見駅の駅舎とホーム", "遠新線の新駅設置", "遠新線の終点 遠藤駅設置",
+      "深見駅から遠藤駅までの線路延伸", "駅装置および駅名標、表示案内の設置", "全線電化",
+    ];
+    const { context, page, errors } = await open();
+    const notices = page.locator("#info .notice-list li");
+    check("お知らせは 1 件", (await notices.count()) === 1, String(await notices.count()));
+    const noticeTitle = await notices.first().locator(".notice-title").innerText().catch(() => "");
+    check("お知らせの題に「博之」「淫夢中央」を含む", noticeTitle.includes("博之") && noticeTitle.includes("淫夢中央"), noticeTitle);
+    const infoText = await page.locator("#info").innerText();
+    check("お知らせに「○○トンネル」「公団だより」が無い", !infoText.includes("○○トンネル") && !infoText.includes("公団だより"));
+    const items = await page.locator("#projects .remaining-list li").allInnerTexts();
+    check("残る工事の一覧は 10 項目", items.length === 10, String(items.length));
+    check("残る工事に「全線電化」「遠藤駅」を含む",
+      items.some((t) => t.includes("全線電化")) && items.some((t) => t.includes("遠藤駅")));
+    check("残る工事の 10 項目が原文のまま・原文の順", JSON.stringify(items.map((t) => t.trim())) === JSON.stringify(REMAINING), items.join(" | "));
+    const projText = await page.locator("#projects").innerText();
+    check("建設プロジェクトに作り物（○○・コンテナ基地・施工中・計画中）が無い",
+      !/○○|コンテナ基地|施工中|計画中/.test(projText));
+    check("建設プロジェクトに「完了」の札で線路接続が載る",
+      (await page.locator("#projects .project[data-status='done']").innerText().catch(() => "")).includes("完了")
+      && (await page.locator("#projects .project[data-status='done']").innerText().catch(() => "")).includes("淫夢中央"));
+    const links = await page.locator(".slide-link").allInnerTexts();
+    check("スライドのリンクに「施工中」「調査中」が残らない", !links.some((t) => /施工中|調査中/.test(t)), links.join(" | "));
+    check("お知らせ・建設プロジェクト: エラー無し", errors.length === 0, errors.join(" | "));
+    await context.close();
+    for (const width of [375, 1280]) {
+      const c = await open({ viewport: { width, height: 900 } });
+      const s = await c.page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+      check(`お知らせ・建設プロジェクト ${width}: 横スクロールが出ない`, s.sw <= s.iw, `${s.sw} > ${s.iw}`);
+      await c.context.close();
+    }
+  }
 } catch (e) {
   console.log(`FAIL 例外: ${e.message}`);
   failed += 1;

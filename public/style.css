@@ -454,7 +454,7 @@ html:not(.js-enabled) .nav-toggle { display: none; }
   .business-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
 }
 
-/* 建設プロジェクト。状態の印は、計画中＝白丸、施工中＝半分、完成＝塗りつぶし */
+/* 建設プロジェクト。状態の印は、残る工事＝白丸、完了＝塗りつぶし */
 .project {
   display: grid;
   gap: 6px;
@@ -483,10 +483,28 @@ html:not(.js-enabled) .nav-toggle { display: none; }
   border: 2px solid var(--navy);
   border-radius: 50%;
 }
-.project[data-status="active"] .status::before { background: linear-gradient(90deg, var(--navy) 50%, transparent 50%); }
 .project[data-status="done"] .status::before { background: var(--navy); }
 .project h3 { font-size: 1.1875rem; }
 .project > p:last-child { color: var(--muted); }
+/* 残る工事の一覧。項目は縦に読めるよう、広い画面では 2 列に流し込む */
+.remaining-list { margin-top: 6px; }
+.remaining-list li {
+  position: relative;
+  padding: 6px 0 6px 20px;
+  break-inside: avoid;
+}
+.remaining-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 1.05em;
+  width: 7px;
+  height: 7px;
+  background: var(--navy);
+}
+@media (min-width: 640px) {
+  .remaining-list { columns: 2; column-gap: 40px; }
+}
 @media (min-width: 900px) {
   .project { grid-template-columns: 17em 1fr; column-gap: 40px; }
   .project-meta { grid-row: 1 / 3; flex-direction: column; }
